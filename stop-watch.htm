@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="div">
+        <p class="p"></p>
+        <button class="b1">Start</button>
+        <button class="b2">Stop</button>
+        <button class="b3">Reset</button>
+        <button class="b4">Get time</button>
+        <button class="b5">Clear</button>
+    </div>
+    <div id="d2" class="div">
+        
+    </div>
+</body>
+<style>
+    body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 98vw;
+        height: 97vh;
+    }
+    .div{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 1rem;
+        background-color: antiquewhite;
+        width: 20vw;
+        padding: 2rem;
+        height: 35vh;
+    }
+</style>
+<script>
+    let value = 0
+    let p = document.querySelector(".p")
+    let b1 = document.querySelector(".b1")
+    let b2 = document.querySelector(".b2")
+    let b3 = document.querySelector(".b3")
+    let b4 = document.querySelector(".b4")
+    let d2 = document.getElementById("d2")
+    let b5 = document.querySelector(".b5")
+
+    p.textContent = value
+    
+    b1.addEventListener("click" , () =>{
+         const func1 = () =>{
+        value = value+1
+        p.textContent = value
+    }
+    
+
+    const func2 = setInterval(()=>{
+        func1();
+    },1000)
+
+    b2.addEventListener("click", ()=>{
+        clearInterval(func2)
+    })
+    });
+    
+    b3.addEventListener("click", ()=>{
+        value = 0
+        p.textContent =0
+    });
+    let a = b4.addEventListener("click",()=>{
+        d2.innerHTML += `<p>${value}</p>`
+        return true
+    })
+    b5.addEventListener("click", ()=>{
+        if(a === true){
+            d2.innerHTML += `<p>${value}</p>`
+        }
+        d2.innerHTML = `<p>Nothing</p>`
+    })
+    
+    
+
+</script>
+</html>

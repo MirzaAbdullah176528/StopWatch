@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="div">
+        <p class="ptag"></p>
+    </div>
+
+        <style>
+        body{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: antiquewhite;
+            width: 98vw;
+            height: 97vh;
+        }
+        .div{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(201, 201, 201);
+            width: 20vw;
+            height: 10vh;
+
+        }
+
+    </style>
+
+    <script>
+        let p = document.querySelector(".ptag")
+
+        let func = () =>{
+            p.textContent = new Date().toLocaleTimeString()
+        }
+        func()
+
+        setInterval(() =>{
+            func();
+        },1000)
+    </script>
+</body>
+</html>
